@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アトリエ・メモリア by AI | アラフィフ女性のためのデジタルクラフト教室</title>
+    <style>
+        /* -------------------------------------------------------------------------
+           1. 全般・共通スタイル（洗練されたモダン・フェミニン）
+        ------------------------------------------------------------------------- */
+        :root {
+            --bg-base: #FFFFFF; /* 明るい白背景 */
+            --text-main: #333333; /* 濃いグレー */
+            --accent-pink: #F8BBD0; /* ソフトピンク */
+            --accent-purple: #D1C4E9; /* ソフトパープル */
+            --line-deep: #5D3FD3; /* 濃いパープル（主線） */
+            --gradient-main: linear-gradient(135deg, #F8BBD0 0%, #D1C4E9 100%); /* グラデーション */
+            --line-weight: 3px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* スクロールアニメーション */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp linear both;
+            animation-timeline: view();
+            animation-range: entry 10% cover 40%;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 共通：洗練されたモダンな吹き出し */
+        .retro-balloon {
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            border: var(--line-weight) solid var(--line-deep);
+            padding: 20px;
+            position: relative;
+            box-shadow: 6px 6px 0px var(--accent-pink);
+            border-radius: 12px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        /* 共通：版ズレ風のタイトル */
+        .misaligned-title {
+            position: relative;
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: var(--line-deep);
+            padding: 10px 20px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            border: var(--line-weight) solid var(--line-deep);
+            box-shadow: 6px 6px 0px var(--accent-purple);
+            margin-bottom: 30px;
+        }
+
+        /* 共通：CTAボタン */
+        .cta-btn {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--gradient-main);
+            color: #FFFFFF;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            border: var(--line-weight) solid #FFFFFF;
+            box-shadow: 6px 6px 0px var(--line-deep);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--line-deep);
+            color: #FFFFFF;
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #FFFFFF;
+        }
+
+        /* -------------------------------------------------------------------------
+           2. 各セクション固有スタイル
+        ------------------------------------------------------------------------- */
+
+        /* 1. ファーストビュー */
+        #hero {
+            background-color: #FDFBFF;
+            border-bottom: var(--line-weight) solid var(--accent-purple);
+            padding: 80px 0;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: var(--line-deep);
+            margin-bottom: 10px;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 30px;
+        }
+
+        /* 2. 共感・お悩み */
+        #problems {
+            background-color: #F8F8F8;
+            border-bottom: var(--line-weight) dashed var(--accent-pink);
+        }
+        .section-title {
+            text-align: center;
+            color: var(--line-deep);
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* 3. 解決策 */
+        #solution {
+            text-align: center;
+        }
+        .solution-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .solution-card {
+            border: var(--line-weight) solid var(--accent-pink);
+            padding: 30px;
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            border-radius: 12px;
+        }
+        .solution-card h3 {
+            font-size: 1.25rem;
+            background: var(--gradient-main);
+            color: #FFFFFF;
+            padding: 10px;
+            margin-bottom: 15px;
+            display: inline-block;
+            border-radius: 8px;
+        }
+
+        /* 4. 作品事例＆ギャラリー（ポラロイド型） */
+        #gallery {
+            background-color: #FDFBFF;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .polaroid {
+            background-color: #FFFFFF;
+            padding: 20px 20px 30px 20px;
+            border: var(--line-weight) solid var(--line-deep);
+            box-shadow: 8px 8px 0px var(--accent-pink);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .polaroid-img-wrap {
+            width: 100%;
+            height: 480px; /* はみ出しを防ぐ固定高 */
+            overflow: hidden;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+        }
+        .polaroid-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 雑誌の切り抜きのように綺麗にフィット */
+        }
+
+        /* 5. お客様の声 */
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .voice-box {
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            padding: 30px;
+            border-radius: 12px;
+            border: var(--line-weight) solid var(--accent-purple);
+        }
+        .voice-box h4 {
+            font-size: 1.2rem;
+            color: var(--line-deep);
+            border-bottom: 2px solid var(--accent-purple);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* 6. 料金プラン */
+        #pricing {
+            background-color: #FFFDF9;
+            color: var(--text-main);
+            border-top: var(--line-weight) solid var(--line-deep);
+            border-bottom: var(--line-weight) solid var(--line-deep);
+        }
+        #pricing .section-title {
+            color: var(--line-deep);
+        }
+        .price-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .price-card {
+            border: var(--line-weight) solid var(--line-deep);
+            padding: 40px;
+            background-color: #FFFFFF;
+            text-align: center;
+            box-shadow: 6px 6px 0px var(--accent-purple);
+            border-radius: 12px;
+        }
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            background: var(--gradient-main);
+            color: #FFFFFF;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .price-num {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--line-deep);
+        }
+
+        /* 7. よくある質問 */
+        .qa-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .qa-item {
+            margin-bottom: 20px;
+            border-bottom: 2px dashed var(--accent-pink);
+            padding-bottom: 20px;
+        }
+        .qa-q {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--line-deep);
+            margin-bottom: 10px;
+        }
+
+        /* 8. 申し込みフォーム */
+        #form-section {
+            background-color: #FFFDF9;
+            color: var(--text-main);
+            padding: 60px 20px;
+        }
+        #form-section .section-title {
+            color: var(--line-deep);
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 40px;
+            border: var(--line-weight) solid var(--line-deep);
+            box-shadow: 8px 8px 0px var(--accent-pink);
+            border-radius: 12px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--line-deep);
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--accent-purple);
+            font-size: 1rem;
+            background-color: #FFFFFF;
+            font-family: inherit;
+            border-radius: 8px;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--line-deep);
+            background-color: #FDFBFF;
+        }
+
+        /* -------------------------------------------------------------------------
+           3. レスポンシブ対応（スマホ表示最適化）
+        ------------------------------------------------------------------------- */
+        @media (max-width: 768px) {
+            .hero-grid, .gallery-grid, .price-grid {
+                grid-template-columns: 1fr;
+            }
+            .misaligned-title {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .form-container {
+                padding: 20px;
+            }
+            .polaroid-img-wrap {
+                height: 380px; /* スマホでは高さを少し低くして見やすく */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="container hero-grid">
+            <div class="hero-text fade-in-up">
+                <div class="misaligned-title">アトリエ・メモリア by AI</div>
+                <p class="hero-subtitle">〜 アラフィフ女性のための、一番やさしいデジタルクラフト教室 〜</p>
+                <a href="#form-section" class="cta-btn">【無料】オンライン体験セミナーに今すぐ申し込む</a>
+            </div>
+            <div class="hero-img fade-in-up">
+                <img src="hero_modern.png" alt="楽しそうにPCでAIデザインをする女性" style="width: 100%; height: auto; border-radius: 12px; border: var(--line-weight) solid var(--line-deep); box-shadow: 10px 10px 0px var(--accent-pink);">
+            </div>
+        </div>
+    </section>
+
+    <section id="problems">
+        <div class="container text-center">
+            <h2 class="section-title fade-in-up">こんなお悩み、ありませんか？</h2>
+            <div class="problem-grid fade-in-up">
+                <div class="retro-balloon">「流行りのAIを使ってみたいけれど、機械音痴だし難しそう…」</div>
+                <div class="retro-balloon">「家族の記念日に素敵な贈り物をしたいけど、デザインのセンスに自信がない…」</div>
+                <div class="retro-balloon">「新しい趣味を始めたいけれど、高額なソフトやコストがかかるのは心配」</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution">
+        <div class="container">
+            <h2 class="section-title fade-in-up">そのお悩み、「アトリエ・メモリア by AI」が解決します！</h2>
+            <div class="solution-cards fade-in-up">
+                <div class="solution-card">
+                    <h3>魔法の3行マネするだけ</h3>
+                    <p>難しいコードや操作は一切不要。テキストを真似して入力するだけで、あなた好みのオシャレなデザインがその場で出来上がります。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>初心者特化の親切レッスン</h3>
+                    <p>アラフィフ女性のための「一番やさしい」ステップアップ方式。専門用語を使わず、あなたのペースに寄り添ってサポートします。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>選べる安心の料金体系</h3>
+                    <p>定期的に通いたい方向けの「月額制」と、作りたいものがある時だけの「都度払い」が自由に選べるので無理なく続けられます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title fade-in-up">AIで広がる、あなただけの創作カタログ</h2>
+            <div class="gallery-grid fade-in-up">
+                <div class="polaroid">
+                    <div class="polaroid-img-wrap">
+                        <img src="gallery1.png" alt="家族のレトロな記念写真集の表紙デザイン">
+                    </div>
+                </div>
+                <div class="polaroid">
+                    <div class="polaroid-img-wrap">
+                        <img src="gallery2.png" alt="北欧モダン風の温かみのある手作り風メッセージボード">
+                    </div>
+                </div>
+            </div>
+            <div class="retro-balloon text-center fade-in-up" style="max-width: 600px; margin: 0 auto;">
+                🎨 アプリで3行、魔法の言葉を入れるだけ！ほかにはないあなただけの「我が家っぽい」作品が作れます。
+            </div>
+            <a href="#form-section" class="cta-btn fade-in-up">無料体験セミナーで実際の作り方を見てみる</a>
+        </div>
+    </section>
+
+    <section id="voices">
+        <div class="container">
+            <h2 class="section-title fade-in-up">受講生のみなさまの声</h2>
+            <div class="voice-grid fade-in-up">
+                <div class="voice-box">
+                    <h4>「私にも雑誌風のボードが作れた！」</h4>
+                    <p>パソコンが苦手で不安でしたが、指定された言葉を入力するだけで、まるで北欧雑貨店に置いてあるような記念ボードが作れて感動しました。（50代・主婦）</p>
+                </div>
+                <div class="voice-box">
+                    <h4>「家族が驚いてくれました」</h4>
+                    <p>結婚記念日に、家族の思い出をまとめたZINE（小冊子）を贈りました。「これどこで買ったの！？」と驚かれ、AIの手軽さにすっかりハマっています。（40代・パート）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title fade-in-up">無理なく学べる2つのプラン</h2>
+            <div class="price-grid fade-in-up">
+                <div class="price-card">
+                    <h3>都度払いプラン</h3>
+                    <p>作りたい作品があるときだけ、単発で受講したい方にオススメです。</p>
+                    <div class="price-num">¥2,000 <span style="font-size:1rem; color:var(--text-main);">/ 1回</span></div>
+                    <p style="font-size:0.9rem;">教材費・テキスト代込み</p>
+                </div>
+                <div class="price-card">
+                    <h3>月額制プラン</h3>
+                    <p>様々なデジタルクラフトをじっくり毎月の趣味として楽しみたい方に。</p>
+                    <div class="price-num">¥5,000 <span style="font-size:1rem; color:var(--text-main);">/ 月</span></div>
+                    <p style="font-size:0.9rem;">月2回レッスン・個別相談サポート付</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="qa">
+        <div class="container">
+            <h2 class="section-title fade-in-up">よくあるご質問</h2>
+            <div class="qa-list fade-in-up">
+                <div class="qa-item">
+                    <div class="qa-q">Q. パソコンの操作に自信がありませんが大丈夫ですか？</div>
+                    <div class="qa-a">A. はい、大丈夫です！スマホやタブレットからでも参加でき、文字入力さえできればどなたでもオシャレなデザインが作れるカリキュラムになっています。</div>
+                </div>
+                <div class="qa-item">
+                    <div class="qa-q">Q. AIを使うのに追加でお金はかかりますか？</div>
+                    <div class="qa-a">A. 基本的には無料から使える安心なAIアプリを使用しますので、高額なソフトを購入する必要はございません。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="form-section">
+        <div class="container text-center">
+            <h2 class="section-title fade-in-up">【無料】オンライン体験セミナー 申し込みフォーム</h2>
+            <div class="form-container fade-in-up">
+                <form action="#" method="POST" onsubmit="alert('デモ送信が完了しました！'); return false;">
+                    <div class="form-group">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" name="name" placeholder="山田 花子" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">希望日時</label>
+                        <select id="date" name="date" required>
+                            <option value="">日時を選択してください</option>
+                            <option value="1">〇月〇日(土) 10:00〜11:30</option>
+                            <option value="2">〇月〇日(水) 14:00〜15:30</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">メッセージ（お悩みなどがあればお書きください）</label>
+                        <textarea id="message" name="message" rows="4" placeholder="AIでこんなものを作ってみたい、など何でもお気軽記入ください。"></textarea>
+                    </div>
+                    <button type="submit" class="cta-btn" style="margin: 20px auto 0 auto; width: 100%;">
+                        【無料】オンライン体験セミナーに今すぐ申し込む
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
